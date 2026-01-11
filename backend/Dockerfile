@@ -1,0 +1,19 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Настройка npm для более надежной установки пакетов
+RUN npm config set fetch-retries 5 && \
+    npm config set fetch-retry-mintimeout 20000 && \
+    npm config set fetch-retry-maxtimeout 120000 && \
+    npm config set fetch-timeout 300000
+
+COPY package*.json ./
+RUN npm install --verbose || npm install --verbose || npm install --verbose
+
+COPY . .
+
+EXPOSE 3001
+
+CMD ["npm", "run", "dev"]
+
